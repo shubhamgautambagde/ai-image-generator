@@ -247,6 +247,25 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
 @media(max-width:1020px){.art-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.studio{padding:18px}.studio-form{grid-template-columns:1fr}#pf-generate{justify-content:center}.art-grid{grid-template-columns:1fr}.studio-bar .spacer{margin-left:0}}
 
+
+/* ---------- Working CTAs everywhere ---------- */
+a.gen-btn{text-decoration:none;cursor:pointer}
+button.prompt{font:inherit;text-align:left;cursor:pointer;width:100%}
+button.prompt:hover{border-color:rgba(34,211,238,.55)}
+button.chip{font:inherit;cursor:pointer}
+button.chip:hover{border-color:rgba(34,211,238,.55);color:var(--text)}
+button.chip.on:hover{color:#06202b}
+.fcard-link{display:inline-flex;align-items:center;gap:7px;margin-top:16px;font-weight:700;font-size:14.5px;color:var(--cyan);text-decoration:none}
+.fcard-link svg{width:15px;height:15px;transition:transform .2s}
+.fcard-link:hover svg{transform:translateX(3px)}
+.pcard .btn{font:inherit;cursor:pointer}
+.pcard.selected{border-color:rgba(45,212,191,.75);box-shadow:0 22px 48px rgba(20,120,130,.4)}
+.plan-summary{max-width:1020px;margin:26px auto 0;border:1px solid rgba(45,212,191,.5);background:linear-gradient(180deg,rgba(45,212,191,.10),rgba(45,212,191,.04));border-radius:18px;padding:24px 26px}
+.plan-summary h3{font-size:19px;margin-bottom:8px}
+.plan-summary p{color:var(--muted);font-size:15px}
+.plan-summary .row{display:flex;flex-wrap:wrap;gap:11px;margin-top:18px}
+.plan-summary[hidden]{display:none}
+
 /* ---------- Responsive ---------- */
 @media(max-width:1020px){
   .b1{left:-8px}.b2{right:-8px}
@@ -337,25 +356,25 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
         <span>Variations<small>Collections &amp; favorites</small></span>
       </div>
 
-      <div class="mock" role="img" aria-label="Illustration of the PixelForge prompt studio: a prompt bar, style and size options, and a gallery of generated image tiles">
+      <div class="mock" role="region" aria-label="PixelForge prompt studio preview — its prompt, style, size, and Generate controls drive the working demo studio below">
         <div class="mock-bar" aria-hidden="true">
           <i></i><i></i><i></i>
           <span class="mock-url">your-server.example/studio</span>
           <span class="mock-credits"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>284 credits</span>
         </div>
-        <div class="mock-body" aria-hidden="true">
+        <div class="mock-body">
           <div class="prompt-row">
-            <div class="prompt">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/></svg>
-              <span>A lighthouse at golden hour, waves crashing, cinematic light<span class="caret"></span></span>
-            </div>
-            <span class="gen-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>Generate</span>
+            <button type="button" class="prompt" id="mock-prompt" title="Use this prompt in the working demo studio">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/></svg>
+              <span>A lighthouse at golden hour, waves crashing, cinematic light<span class="caret" aria-hidden="true"></span></span>
+            </button>
+            <a class="gen-btn" href="#try-demo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>Generate</a>
           </div>
           <div class="chips">
             <span class="chip-label">Style</span>
-            <span class="chip on">Photoreal</span><span class="chip">Illustration</span><span class="chip">Anime</span><span class="chip">3D Render</span>
+            <button type="button" class="chip mock-chip on" data-mock-style="Landscape">Photoreal</button><button type="button" class="chip mock-chip" data-mock-style="Abstract">Illustration</button><button type="button" class="chip mock-chip" data-mock-style="Pastel">Anime</button><button type="button" class="chip mock-chip" data-mock-style="Geometric">3D Render</button>
             <span class="chip-label" style="margin-left:10px">Size</span>
-            <span class="chip coral on">16:9</span><span class="chip">1:1</span><span class="chip">9:16</span><span class="chip">1536px</span>
+            <button type="button" class="chip coral mock-chip" data-mock-size="16:9">16:9</button><button type="button" class="chip coral mock-chip on" data-mock-size="1:1">1:1</button><button type="button" class="chip coral mock-chip" data-mock-size="9:16">9:16</button><button type="button" class="chip coral mock-chip" data-mock-size="4:3">4:3</button>
           </div>
           <div class="gallery">
             <div class="tile t1"><span class="heart fav"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.4 5c3.4 0 5.3 3.6 3.6 6.7C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1,0)"/></svg></span><span class="tag">Portrait</span></div>
@@ -450,31 +469,37 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
         <div class="fic c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></div>
         <h3>Prompt studio</h3>
         <p>Write a prompt and pick a style, aspect ratio, and resolution up to your plan limit. One credit is reserved the moment you submit.</p>
+        <a class="fcard-link" href="#try-demo">Try the prompt studio<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
       <article class="fcard reveal">
         <div class="fic c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M13 3l4 4-4 4"/><path d="M20 17H7M11 13l-4 4 4 4"/></svg></div>
         <h3>Credit ledger with auto-refund</h3>
         <p>Every reserve, charge, and refund is a signed ledger entry. If a job fails or is rejected in moderation, the credit comes back automatically.</p>
+        <a class="fcard-link" href="#pricing">See credit plans<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
       <article class="fcard reveal">
         <div class="fic c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
         <h3>Queued generation</h3>
         <p>Jobs move through queued, processing, and moderation states with live progress polling — no frozen page while an image renders.</p>
+        <a class="fcard-link" href="#try-demo">Generate in the demo<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
       <article class="fcard reveal">
         <div class="fic c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg></div>
         <h3>Private gallery &amp; variations</h3>
         <p>Finished images land in a private gallery with favorites, collections, one-click variations, and authenticated downloads only.</p>
+        <a class="fcard-link" href="#try-demo">Open your demo gallery<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
       <article class="fcard reveal">
         <div class="fic c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
         <h3>Moderation built in</h3>
         <p>Keyword policy checks run before any credit is spent, with an approve / quarantine queue for anything that needs a human eye.</p>
+        <a class="fcard-link" href="#faq">How moderation works<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
       <article class="fcard reveal">
         <div class="fic c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h10M18 8h2M4 16h4M12 16h8"/><circle cx="16" cy="8" r="2.4"/><circle cx="10" cy="16" r="2.4"/></svg></div>
         <h3>Admin &amp; security</h3>
         <p>User management, a plan editor, settings, and an audit log — plus login rate limiting, CSRF protection, PDO prepared statements, and encrypted provider secrets.</p>
+        <a class="fcard-link" href="#faq">Security answers<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
     </div>
   </div>
@@ -530,7 +555,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Private gallery &amp; favorites</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Auto-refund on failed jobs</li>
         </ul>
-        <a class="btn btn-ghost" href="https://github.com/shubhamgautambagde/ai-image-generator">Start free</a>
+        <button type="button" class="btn btn-ghost plan-btn" data-plan="Free" data-price="₹0/month" data-credits="20 credits / month" data-res="up to 1024px">Select Free plan</button>
       </article>
       <article class="pcard hot reveal">
         <span class="hot-tag">Most popular</span>
@@ -543,7 +568,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Collections &amp; variations</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Quota dashboard &amp; ledger</li>
         </ul>
-        <a class="btn btn-primary" href="https://github.com/shubhamgautambagde/ai-image-generator">Get PixelForge Pro</a>
+        <button type="button" class="btn btn-primary plan-btn" data-plan="Pro" data-price="₹999/month" data-credits="300 credits / month" data-res="up to 1536px">Select Pro plan</button>
       </article>
       <article class="pcard reveal">
         <h3>Studio</h3>
@@ -555,8 +580,20 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Everything in Pro</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Room for heavy daily output</li>
         </ul>
-        <a class="btn btn-ghost" href="https://github.com/shubhamgautambagde/ai-image-generator">Get PixelForge Studio</a>
+        <button type="button" class="btn btn-ghost plan-btn" data-plan="Studio" data-price="₹2,499/month" data-credits="900 credits / month" data-res="up to 2048px">Select Studio plan</button>
       </article>
+    </div>
+
+    <div class="plan-summary" id="plan-summary" hidden role="status" aria-live="polite">
+      <h3 id="plan-title">Plan selected</h3>
+      <p id="plan-text"></p>
+      <p style="margin-top:8px">Checkout is honestly not configured on this demo — no payment gateway is connected, so nothing can be charged here. To run this plan for real, install PixelForge on your own hosting and set it in the admin plan editor.</p>
+      <div class="row">
+        <a class="btn btn-primary btn-sm" href="https://github.com/shubhamgautambagde/ai-image-generator">Get the source to install it</a>
+        <button type="button" class="btn btn-ghost btn-sm" id="plan-copy">Copy plan summary</button>
+        <a class="btn btn-ghost btn-sm" href="#try-demo">Try the free demo studio</a>
+      </div>
+      <p id="plan-copy-status" style="margin-top:12px;color:var(--teal)"></p>
     </div>
     <p class="price-note">Prices in INR. PixelForge is self-hosted — you set these plans on your own install and keep the revenue.</p>
   </div>
@@ -829,6 +866,79 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
   document.getElementById("pf-clear").addEventListener("click",function(){
     state.items=[];save();render();status.textContent="Gallery cleared from this device.";
   });
+
+
+  /* Hero mockup controls drive this studio */
+  function syncChips(selector,attr,value){
+    document.querySelectorAll(selector).forEach(function(b){
+      b.classList.toggle("on",b.getAttribute(attr)===value);});
+  }
+  function goStudio(msg){
+    status.textContent=msg;
+    var sec=document.getElementById("try-demo");
+    if(sec&&sec.scrollIntoView)sec.scrollIntoView({behavior:"smooth"});
+  }
+  document.querySelectorAll(".mock-chip").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var st=btn.getAttribute("data-mock-style"),sz=btn.getAttribute("data-mock-size");
+      if(st){state.style=st;syncChips(".pf-style","data-style",st);syncChips("[data-mock-style]","data-mock-style",st);}
+      if(sz){state.size=sz;syncChips(".pf-size","data-size",sz);syncChips("[data-mock-size]","data-mock-size",sz);}
+      goStudio("Style and size set from the preview — press Generate to make sandbox art.");
+    });
+  });
+  var mockPrompt=document.getElementById("mock-prompt");
+  if(mockPrompt)mockPrompt.addEventListener("click",function(){
+    promptEl.value="A lighthouse at golden hour, waves crashing, cinematic light";
+    goStudio("Prompt copied into the demo studio — press Generate.");
+    promptEl.focus();
+  });
+
+  /* Pricing: select a plan, honest checkout status, copyable summary */
+  var planSummary=document.getElementById("plan-summary"),
+      planTitle=document.getElementById("plan-title"),
+      planText=document.getElementById("plan-text"),
+      planCopyStatus=document.getElementById("plan-copy-status"),
+      currentPlanText="";
+  function selectPlan(btn,announce){
+    document.querySelectorAll(".plan-btn").forEach(function(b){
+      var card=b.closest?b.closest(".pcard"):null;
+      if(card)card.classList.toggle("selected",b===btn);
+      b.setAttribute("aria-pressed",b===btn?"true":"false");
+    });
+    var name=btn.getAttribute("data-plan");
+    currentPlanText="PixelForge "+name+" plan — "+btn.getAttribute("data-price")+", "+
+      btn.getAttribute("data-credits")+", images "+btn.getAttribute("data-res")+
+      ". Self-hosted; checkout not configured on the demo.";
+    if(planTitle)planTitle.textContent=name+" plan selected — "+btn.getAttribute("data-price");
+    if(planText)planText.textContent="Includes "+btn.getAttribute("data-credits")+
+      " and images "+btn.getAttribute("data-res")+". Your selection is saved on this device.";
+    if(planSummary)planSummary.hidden=false;
+    if(planCopyStatus)planCopyStatus.textContent="";
+    try{localStorage.setItem("pixelforge-demo-plan",name);}catch(e){}
+    if(announce&&planSummary&&planSummary.scrollIntoView)
+      planSummary.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  document.querySelectorAll(".plan-btn").forEach(function(btn){
+    btn.addEventListener("click",function(){selectPlan(btn,true);});
+  });
+  var planCopy=document.getElementById("plan-copy");
+  if(planCopy)planCopy.addEventListener("click",function(){
+    function done(){if(planCopyStatus)planCopyStatus.textContent="Plan summary copied.";}
+    function fail(){if(planCopyStatus)planCopyStatus.textContent=currentPlanText;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(currentPlanText).then(done,fail);
+    }else{
+      var ta=document.createElement("textarea");ta.value=currentPlanText;
+      document.body.appendChild(ta);if(ta.select)ta.select();
+      try{document.execCommand("copy");done();}catch(e){fail();}
+      ta.remove();
+    }
+  });
+  try{
+    var savedPlan=localStorage.getItem("pixelforge-demo-plan");
+    if(savedPlan)document.querySelectorAll(".plan-btn").forEach(function(btn){
+      if(btn.getAttribute("data-plan")===savedPlan)selectPlan(btn,false);});
+  }catch(e){}
 
   load();
   if(state.items.length){render();status.textContent="Welcome back — your saved sandbox gallery was restored from this device.";}
