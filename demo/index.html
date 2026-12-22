@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PixelForge — AI Image Generator (Static Demo)</title>
+<title>PixelForge — AI Image Generator (Interactive Browser Demo)</title>
 <meta name="description" content="PixelForge is a self-hosted AI image generator built with PHP and MySQL: prompt studio, credit ledger with auto-refund, queued generation, private gallery, moderation, and admin panel.">
 <style>
 :root{
@@ -203,6 +203,50 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
 .foot a:hover{color:var(--cyan)}
 .foot .spacer{margin-left:auto}
 
+
+/* ---------- Interactive browser demo ---------- */
+.demo-sec{background:linear-gradient(180deg,var(--bg),var(--bg2) 20%,var(--bg2) 80%,var(--bg))}
+.studio{background:linear-gradient(180deg,rgba(22,35,60,.94),rgba(14,23,41,.97));border:1px solid var(--line2);border-radius:22px;box-shadow:var(--shadow);padding:26px}
+.sandbox-note{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(251,146,60,.45);background:rgba(249,115,22,.09);border-radius:14px;padding:14px 16px;color:#fed7aa;font-size:14.5px;margin-bottom:20px}
+.sandbox-note svg{width:20px;height:20px;flex:none;margin-top:2px;color:#fdba74}
+.sandbox-note b{color:#fff}
+.studio-form{display:grid;grid-template-columns:1fr auto;gap:12px}
+.studio-form label{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:7px}
+#pf-prompt{width:100%;background:rgba(11,18,32,.8);border:1px solid var(--line2);border-radius:14px;padding:15px 17px;color:var(--text);font:inherit;font-size:16px;outline:none}
+#pf-prompt:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+#pf-generate{align-self:end;border:0;font:inherit}
+#pf-generate:disabled{opacity:.6;cursor:wait;transform:none}
+.studio-controls{display:flex;flex-wrap:wrap;gap:18px 28px;margin:18px 0 6px}
+.ctl-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl-group .chip{cursor:pointer;font:inherit}
+.ctl-group .chip:hover{border-color:rgba(34,211,238,.55);color:var(--text)}
+.ctl-group .chip.on:hover{color:#06202b}
+.sample-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.sample{font:inherit;font-size:13px;color:var(--muted);background:transparent;border:1px dashed var(--line2);border-radius:999px;padding:6px 13px;cursor:pointer}
+.sample:hover{color:var(--cyan);border-color:rgba(34,211,238,.55)}
+.studio-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:24px 0 16px;padding-top:20px;border-top:1px solid var(--line)}
+.studio-bar h3{font-size:18px}
+.studio-bar .count{color:var(--faint);font-size:14px}
+.studio-bar .spacer{margin-left:auto;display:flex;gap:9px;flex-wrap:wrap}
+.tool-btn{font:inherit;font-size:13.5px;font-weight:650;color:var(--muted);background:rgba(148,197,255,.06);border:1px solid var(--line2);border-radius:999px;padding:8px 15px;cursor:pointer}
+.tool-btn:hover{color:var(--text);border-color:rgba(34,211,238,.55)}
+.tool-btn.on{color:#06202b;background:linear-gradient(92deg,#22d3ee,#2dd4bf);border-color:transparent}
+#pf-status{font-size:14px;color:var(--teal);min-height:22px;margin-top:10px}
+.art-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.art-card{background:rgba(11,18,32,.65);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.art-card canvas{width:100%;height:auto;display:block;background:#0e1729}
+.art-meta{padding:13px 14px 14px}
+.art-meta p{font-size:13.5px;color:var(--text);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:39px}
+.art-meta .sub{font-size:12px;color:var(--faint);margin-top:5px}
+.art-actions{display:flex;gap:8px;margin-top:11px}
+.icon-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-size:13px;font-weight:700;color:var(--muted);background:rgba(148,197,255,.06);border:1px solid var(--line2);border-radius:10px;padding:8px 6px;cursor:pointer}
+.icon-btn svg{width:15px;height:15px}
+.icon-btn:hover{color:var(--text);border-color:rgba(34,211,238,.55)}
+.icon-btn.fav{color:#fda4af;border-color:rgba(251,113,133,.6);background:rgba(251,113,133,.12)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:16px;padding:42px 22px}
+@media(max-width:1020px){.art-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.studio{padding:18px}.studio-form{grid-template-columns:1fr}#pf-generate{justify-content:center}.art-grid{grid-template-columns:1fr}.studio-bar .spacer{margin-left:0}}
+
 /* ---------- Responsive ---------- */
 @media(max-width:1020px){
   .b1{left:-8px}.b2{right:-8px}
@@ -249,6 +293,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
       Pixel<span>Forge</span>
     </a>
     <div class="nav-links">
+      <a href="#try-demo">Try demo</a>
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
@@ -263,7 +308,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
 
 <header class="hero" id="top">
   <div class="wrap hero-in">
-    <p class="pill"><span class="dot" aria-hidden="true"></span>Static demo — this page previews the product. The full app runs on your own PHP 8.1+ &amp; MySQL hosting, not on GitHub Pages.</p>
+    <p class="pill"><span class="dot" aria-hidden="true"></span>Interactive browser demo below — sandbox procedural art, not real AI. The full app runs on your own PHP 8.1+ &amp; MySQL hosting.</p>
     <h1>Type a prompt.<br><span class="anim">Forge the image.</span></h1>
     <p class="lede">PixelForge is a <strong>self-hosted AI image generator</strong> with a prompt studio, a credit ledger that refunds failed jobs automatically, queued generation, and a private gallery — plain <strong>PHP + MySQL</strong>, no framework, no Composer.</p>
     <div class="hero-ctas">
@@ -271,7 +316,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.68 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36 1.06 0 1.06 0 .76 0 1.53-.01 2.19 0 .21.14.46.8.55A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
         View source on GitHub
       </a>
-      <a class="btn btn-ghost" href="#pricing">See pricing
+      <a class="btn btn-ghost" href="#try-demo">Try the browser demo
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
@@ -334,6 +379,65 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
 </header>
 
 <main>
+<section class="demo-sec" id="try-demo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Try it now — in your browser</span>
+      <h2>Interactive demo studio</h2>
+      <p>Type a prompt, pick a style and size, and generate art tiles instantly. The same prompt always makes the same art, favorites are saved on this device, and every tile downloads as a PNG.</p>
+    </div>
+    <div class="studio reveal">
+      <div class="sandbox-note" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.1"/></svg>
+        <p><b>Browser demo / sandbox art:</b> these tiles are deterministic procedural art generated locally in your browser from your prompt text — <b>not real AI image generation</b>. Real AI images in PixelForge need a connected provider key on your self-hosted install.</p>
+      </div>
+      <form class="studio-form" id="pf-form">
+        <div>
+          <label for="pf-prompt">Prompt</label>
+          <input id="pf-prompt" type="text" maxlength="180" autocomplete="off" value="A lighthouse at golden hour, waves crashing, cinematic light" placeholder="Describe an image, e.g. a mountain cabin under a violet sky">
+        </div>
+        <button class="btn btn-primary" id="pf-generate" type="submit">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>
+          Generate
+        </button>
+      </form>
+      <div class="studio-controls">
+        <div class="ctl-group" role="group" aria-label="Style">
+          <span class="chip-label">Style</span>
+          <button type="button" class="chip pf-style on" data-style="Landscape">Landscape</button>
+          <button type="button" class="chip pf-style" data-style="Abstract">Abstract</button>
+          <button type="button" class="chip pf-style" data-style="Neon">Neon</button>
+          <button type="button" class="chip pf-style" data-style="Pastel">Pastel</button>
+          <button type="button" class="chip pf-style" data-style="Geometric">Geometric</button>
+        </div>
+        <div class="ctl-group" role="group" aria-label="Size">
+          <span class="chip-label">Size</span>
+          <button type="button" class="chip coral pf-size on" data-size="1:1">1:1</button>
+          <button type="button" class="chip coral pf-size" data-size="16:9">16:9</button>
+          <button type="button" class="chip coral pf-size" data-size="9:16">9:16</button>
+          <button type="button" class="chip coral pf-size" data-size="4:3">4:3</button>
+        </div>
+      </div>
+      <div class="sample-row" aria-label="Sample prompts">
+        <span class="chip-label">Try</span>
+        <button type="button" class="sample" data-prompt="A mountain cabin under a violet sky">Mountain cabin</button>
+        <button type="button" class="sample" data-prompt="Ocean waves at sunrise, teal and gold">Ocean sunrise</button>
+        <button type="button" class="sample" data-prompt="A quiet forest path in morning fog">Forest fog</button>
+        <button type="button" class="sample" data-prompt="Desert dunes under a huge orange sun">Desert dunes</button>
+      </div>
+      <p id="pf-status" role="status" aria-live="polite"></p>
+      <div class="studio-bar">
+        <h3>Your gallery</h3><span class="count" id="pf-count"></span>
+        <span class="spacer">
+          <button type="button" class="tool-btn" id="pf-fav-filter" aria-pressed="false">Favorites only</button>
+          <button type="button" class="tool-btn" id="pf-clear">Clear gallery</button>
+        </span>
+      </div>
+      <div class="art-grid" id="pf-gallery"></div>
+    </div>
+  </div>
+</section>
+
 <section class="features" id="features">
   <div class="wrap">
     <div class="sec-head center reveal">
@@ -496,7 +600,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
       <div>
         <h3>Honest limits</h3>
         <p>The sandbox provider renders a clearly labeled placeholder image — it is not real AI output. Real generation requires an authorized provider API key of your own; the OpenAI Images adapter is disabled without one and never pretends to succeed.</p>
-        <p>No payment gateway is configured by default, so plans cannot take real money until you connect live credentials. This demo page itself is static HTML — accounts, credits, and generation only exist in the self-hosted app.</p>
+        <p>No payment gateway is configured by default, so plans cannot take real money until you connect live credentials. The interactive demo on this page makes deterministic sandbox procedural art in your browser — it is not real AI image generation. Accounts, credits, and real generation only exist in the self-hosted app with a connected provider key.</p>
       </div>
     </div>
   </div>
@@ -522,7 +626,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
       <span class="logo-mark" style="width:29px;height:29px;border-radius:8px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#06202b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/></svg></span>
       Pixel<span>Forge</span>
     </a>
-    <p>Self-hosted AI image generator · PHP + MySQL · Static demo page</p>
+    <p>Self-hosted AI image generator · PHP + MySQL · Interactive browser demo (sandbox art)</p>
     <p class="spacer"><a href="https://github.com/shubhamgautambagde/ai-image-generator">Source on GitHub</a></p>
   </div>
 </footer>
@@ -539,6 +643,197 @@ footer{border-top:1px solid var(--line);padding:40px 0 48px}
     });
   },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
   els.forEach(function(e,i){e.style.transitionDelay=(i%3)*70+'ms';io.observe(e);});
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var LS_KEY="pixelforge-demo-gallery-v1";
+  var SIZES={"1:1":[768,768],"16:9":[1024,576],"9:16":[576,1024],"4:3":[1024,768]};
+  var state={style:"Landscape",size:"1:1",favOnly:false,items:[]};
+  var gallery=document.getElementById("pf-gallery"),status=document.getElementById("pf-status"),
+      count=document.getElementById("pf-count"),promptEl=document.getElementById("pf-prompt"),
+      genBtn=document.getElementById("pf-generate");
+  if(!gallery)return;
+
+  /* Deterministic seed: xmur3 hash of the prompt text + mulberry32 PRNG.
+     Same prompt + style + variant always renders the same art. */
+  function xmur3(str){var h=1779033703^str.length;for(var i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19;}
+    return function(){h=Math.imul(h^(h>>>16),2246822507);h=Math.imul(h^(h>>>13),3266489909);return (h^=h>>>16)>>>0;};}
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
+  function seedFor(item){return xmur3(item.prompt.trim().toLowerCase()+"|"+item.style+"|"+item.variant)();}
+  function hsl(h,s,l,a){return "hsla("+((h%360)+360)%360+","+s+"%,"+l+"%,"+(a==null?1:a)+")";}
+
+  var PALETTES={
+    Landscape:{sat:72,sky:[58,34,16],sun:88},
+    Abstract:{sat:85,sky:[70,45,22],sun:92},
+    Neon:{sat:100,sky:[42,18,7],sun:95},
+    Pastel:{sat:55,sky:[86,68,48],sun:94},
+    Geometric:{sat:78,sky:[64,40,20],sun:90}
+  };
+  function drawArt(canvas,item){
+    var dims=SIZES[item.size]||SIZES["1:1"],w=dims[0],h=dims[1];
+    canvas.width=w;canvas.height=h;
+    var ctx=canvas.getContext("2d"),rng=mulberry32(seedFor(item));
+    var pal=PALETTES[item.style]||PALETTES.Landscape;
+    var hue=Math.floor(rng()*360),hue2=hue+40+rng()*90,hue3=hue+150+rng()*80;
+    var g=ctx.createLinearGradient(0,0,rng()*w*.6,h);
+    g.addColorStop(0,hsl(hue,pal.sat,pal.sky[0]));
+    g.addColorStop(.55,hsl(hue2,pal.sat,pal.sky[1]));
+    g.addColorStop(1,hsl(hue3,pal.sat,pal.sky[2]));
+    ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    /* stars / speckles */
+    var stars=item.style==="Neon"?160:70;
+    for(var i=0;i<stars;i++){ctx.fillStyle=hsl(hue2,90,92,.25+rng()*.65);
+      ctx.beginPath();ctx.arc(rng()*w,rng()*h*.72,.8+rng()*2.1,0,7);ctx.fill();}
+    /* sun / moon with glow */
+    var sx=w*(.22+rng()*.56),sy=h*(.18+rng()*.3),sr=Math.min(w,h)*(.09+rng()*.1);
+    var glow=ctx.createRadialGradient(sx,sy,sr*.2,sx,sy,sr*3.4);
+    glow.addColorStop(0,hsl(hue+35,100,pal.sun,.85));glow.addColorStop(1,hsl(hue+35,100,pal.sun,0));
+    ctx.fillStyle=glow;ctx.fillRect(sx-sr*3.4,sy-sr*3.4,sr*6.8,sr*6.8);
+    ctx.fillStyle=hsl(hue+35,95,pal.sun);ctx.beginPath();ctx.arc(sx,sy,sr,0,7);ctx.fill();
+
+    if(item.style==="Abstract"||item.style==="Geometric"){
+      var shapes=9+Math.floor(rng()*7);
+      for(var j=0;j<shapes;j++){
+        var cx=rng()*w,cy=rng()*h,r=Math.min(w,h)*(.06+rng()*.24);
+        ctx.fillStyle=hsl(hue+rng()*220,pal.sat,38+rng()*38,.5+rng()*.45);
+        ctx.strokeStyle=hsl(hue+rng()*220,pal.sat,80,.65);ctx.lineWidth=2+rng()*5;
+        var kind=item.style==="Geometric"?Math.floor(rng()*3):Math.floor(rng()*2);
+        ctx.beginPath();
+        if(kind===0){ctx.arc(cx,cy,r,0,7);}
+        else if(kind===1){ctx.rect(cx-r,cy-r*.7,r*2,r*1.4);}
+        else{ctx.moveTo(cx,cy-r);ctx.lineTo(cx+r,cy+r);ctx.lineTo(cx-r,cy+r);ctx.closePath();}
+        if(rng()>.45)ctx.fill();else ctx.stroke();
+      }
+      /* sweeping arcs */
+      for(var a=0;a<5;a++){ctx.strokeStyle=hsl(hue2+a*36,pal.sat,72,.5);ctx.lineWidth=3+rng()*9;
+        ctx.beginPath();ctx.arc(w*rng(),h*rng(),Math.min(w,h)*(.18+rng()*.4),rng()*3,rng()*3+2.4);ctx.stroke();}
+    }else{
+      /* layered mountain / dune ridges */
+      var layers=4;
+      for(var L=0;L<layers;L++){
+        var base=h*(.46+L*.14),amp=h*(.05+rng()*.1),phase=rng()*9,freq=1.4+rng()*2.2;
+        ctx.fillStyle=hsl(hue3+L*14,pal.sat,Math.max(9,34-L*7),.92);
+        ctx.beginPath();ctx.moveTo(0,h);
+        for(var x=0;x<=w;x+=8){
+          var y=base+Math.sin(x/w*Math.PI*freq+phase)*amp+Math.sin(x/w*Math.PI*(freq*2.7)+phase*2)*amp*.38;
+          ctx.lineTo(x,y);
+        }
+        ctx.lineTo(w,h);ctx.closePath();ctx.fill();
+      }
+      if(item.style==="Neon"){ /* horizon grid */
+        ctx.strokeStyle=hsl(hue2,100,72,.55);ctx.lineWidth=2;
+        for(var gy=0;gy<7;gy++){var yy=h*.78+gy*gy*h*.006;ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke();}
+        for(var gx=-6;gx<=6;gx++){ctx.beginPath();ctx.moveTo(w/2+gx*w*.035,h*.78);ctx.lineTo(w/2+gx*w*.17,h);ctx.stroke();}
+      }
+    }
+    /* vignette + honest label burned into the tile */
+    var v=ctx.createRadialGradient(w/2,h/2,Math.min(w,h)*.35,w/2,h/2,Math.max(w,h)*.75);
+    v.addColorStop(0,"rgba(0,0,0,0)");v.addColorStop(1,"rgba(2,8,20,.42)");
+    ctx.fillStyle=v;ctx.fillRect(0,0,w,h);
+    ctx.fillStyle="rgba(4,12,24,.55)";ctx.fillRect(0,h-44,w,44);
+    ctx.fillStyle="rgba(255,255,255,.92)";ctx.font="600 "+Math.max(15,Math.round(w*.021))+"px system-ui,sans-serif";
+    ctx.fillText("PixelForge sandbox art — procedural, not AI",18,h-16);
+  }
+
+  function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state.items.slice(0,24)));}catch(e){}}
+  function load(){try{var raw=localStorage.getItem(LS_KEY);if(raw){var arr=JSON.parse(raw);if(Array.isArray(arr))state.items=arr.filter(function(it){return it&&it.prompt&&SIZES[it.size];});}}catch(e){}}
+
+  function heartSVG(fav){return '<svg viewBox="0 0 24 24" fill="'+(fav?"currentColor":"none")+'" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20.5S4 15.5 2.6 10.6C1.7 7.4 3.8 4.5 6.9 4.5c2 0 3.9 1.1 5.1 2.9 1.2-1.8 3.1-2.9 5.1-2.9 3.1 0 5.2 2.9 4.3 6.1C20 15.5 12 20.5 12 20.5z"/></svg>';}
+  function render(){
+    gallery.innerHTML="";
+    var shown=state.items.filter(function(it){return !state.favOnly||it.fav;});
+    var favs=state.items.filter(function(it){return it.fav;}).length;
+    count.textContent=state.items.length+" tile"+(state.items.length===1?"":"s")+" · "+favs+" favorite"+(favs===1?"":"s")+" · saved on this device";
+    if(!shown.length){
+      var d=document.createElement("div");d.className="empty";
+      d.textContent=state.favOnly?"No favorites yet — tap Favorite on any tile.":"No art yet — write a prompt and press Generate.";
+      gallery.appendChild(d);return;
+    }
+    shown.forEach(function(item){
+      var card=document.createElement("article");card.className="art-card";
+      var canvas=document.createElement("canvas");
+      canvas.setAttribute("role","img");
+      canvas.setAttribute("aria-label","Sandbox procedural art for prompt: "+item.prompt);
+      drawArt(canvas,item);card.appendChild(canvas);
+      var meta=document.createElement("div");meta.className="art-meta";
+      var p=document.createElement("p");p.textContent=item.prompt;meta.appendChild(p);
+      var sub=document.createElement("div");sub.className="sub";
+      var dims=SIZES[item.size];
+      sub.textContent=item.style+" · "+item.size+" · "+dims[0]+"×"+dims[1]+" PNG · variation "+(item.variant+1);
+      meta.appendChild(sub);
+      var actions=document.createElement("div");actions.className="art-actions";
+      var favBtn=document.createElement("button");favBtn.type="button";
+      favBtn.className="icon-btn"+(item.fav?" fav":"");favBtn.setAttribute("aria-pressed",item.fav?"true":"false");
+      favBtn.innerHTML=heartSVG(item.fav)+(item.fav?"Favorited":"Favorite");
+      favBtn.addEventListener("click",function(){item.fav=!item.fav;save();render();
+        status.textContent=item.fav?"Saved to favorites on this device.":"Removed from favorites.";});
+      var dlBtn=document.createElement("button");dlBtn.type="button";dlBtn.className="icon-btn";
+      dlBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download PNG';
+      dlBtn.addEventListener("click",function(){
+        var slug=item.prompt.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"art";
+        var name="pixelforge-sandbox-"+slug+"-"+(item.variant+1)+".png";
+        if(canvas.toBlob){canvas.toBlob(function(blob){if(!blob)return;
+          var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+          document.body.appendChild(a);a.click();a.remove();
+          setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+          status.textContent="Downloaded "+name;},"image/png");}
+        else{var a2=document.createElement("a");a2.href=canvas.toDataURL("image/png");a2.download=name;a2.click();}
+      });
+      actions.appendChild(favBtn);actions.appendChild(dlBtn);meta.appendChild(actions);
+      card.appendChild(meta);gallery.appendChild(card);
+    });
+  }
+
+  function generate(prompt,style,size,announce){
+    var fresh=[];
+    for(var v=0;v<4;v++)fresh.push({id:Date.now()+"-"+v+"-"+Math.floor(Math.random()*1e6),
+      prompt:prompt,style:style,size:size,variant:v,fav:false});
+    /* keep favorites from earlier runs of the same prompt/style/variant */
+    fresh.forEach(function(f){var old=state.items.filter(function(it){
+      return it.prompt===f.prompt&&it.style===f.style&&it.variant===f.variant&&it.fav;})[0];
+      if(old)f.fav=true;});
+    state.items=fresh.concat(state.items.filter(function(it){
+      return !(it.prompt===prompt&&it.style===style);})).slice(0,24);
+    save();render();
+    if(announce)status.textContent="Generated 4 sandbox art tiles in your browser — same prompt, same art, every time.";
+  }
+
+  function wireChips(selector,key){
+    document.querySelectorAll(selector).forEach(function(btn){
+      btn.addEventListener("click",function(){
+        document.querySelectorAll(selector).forEach(function(b){b.classList.remove("on");});
+        btn.classList.add("on");state[key]=btn.getAttribute("data-"+key);
+      });
+    });
+  }
+  wireChips(".pf-style","style");wireChips(".pf-size","size");
+  document.querySelectorAll(".sample").forEach(function(btn){
+    btn.addEventListener("click",function(){promptEl.value=btn.getAttribute("data-prompt");promptEl.focus();});
+  });
+  document.getElementById("pf-form").addEventListener("submit",function(e){
+    e.preventDefault();
+    var prompt=promptEl.value.trim();
+    if(!prompt){status.textContent="Write a prompt first — even a few words work.";promptEl.focus();return;}
+    genBtn.disabled=true;status.textContent="Rendering sandbox art in your browser…";
+    setTimeout(function(){generate(prompt,state.style,state.size,true);genBtn.disabled=false;},260);
+  });
+  var favFilter=document.getElementById("pf-fav-filter");
+  favFilter.addEventListener("click",function(){
+    state.favOnly=!state.favOnly;
+    favFilter.classList.toggle("on",state.favOnly);
+    favFilter.setAttribute("aria-pressed",state.favOnly?"true":"false");render();
+  });
+  document.getElementById("pf-clear").addEventListener("click",function(){
+    state.items=[];save();render();status.textContent="Gallery cleared from this device.";
+  });
+
+  load();
+  if(state.items.length){render();status.textContent="Welcome back — your saved sandbox gallery was restored from this device.";}
+  else{generate(promptEl.value.trim(),state.style,state.size,false);
+    status.textContent="Sample tiles ready. Change the prompt and press Generate — same prompt, same art.";}
 })();
 </script>
 </body>
