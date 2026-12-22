@@ -1,0 +1,9 @@
+# Project-root protection when document root cannot be narrowed to ./public.
+# Deny everything outside public/ on Apache; keep private code and storage blocked.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+</IfModule>

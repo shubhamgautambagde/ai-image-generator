@@ -1,0 +1,30 @@
+# Public document root for AI Image Generator.
+# Apache 2.4+. On Nginx use the equivalent rules in docs/deployment.md.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Serve real static assets directly.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Everything else goes through the front controller.
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Block direct access to dotfiles and included config backups.
+<FilesMatch "^\.|\.(sql|md|log|json|lock)$">
+    Require all denied
+</FilesMatch>
+
+# Security headers also enforced in PHP (Core/SecurityHeaders.php); belt and braces.
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+DirectoryIndex index.php
+Options -Indexes
